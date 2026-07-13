@@ -125,7 +125,7 @@ def rotate(loadings, max_iter=200, tol=1e-8):
 
 
 def find_patterns(raw, analysed, n_modes, display="correlation",
-                  rotate_modes=True):
+                  rotate_modes=True, map_raw=None, map_analysed=None):
     """Find the leading patterns of variability, rotated or plain.
 
     Finds the modes from `analysed`, rotates them when `rotate_modes` is set
@@ -136,7 +136,17 @@ def find_patterns(raw, analysed, n_modes, display="correlation",
       fraction   - the fraction of variance each mode explains
       spectrum   - the unrotated variance fractions, for the variance plot
       n_time     - number of months in the analysis
-    """
+
+    The modes are found from `analysed` (the analysis box), but the maps can
+    be drawn from a wider field: pass `map_raw` / `map_analysed` (the same
+    anomalies over a larger region) and each point of that region is
+    correlated or regressed against the index. Inside the box this reproduces
+    the pattern; outside it shows how the mode extends, fading naturally
+    instead of cutting off at the box edge."""
+    if map_raw is None:
+        map_raw = raw
+    if map_analysed is None:
+        map_analysed = analysed
     solver = Eof(_area_weights(analysed))
     base_patterns = solver.eofs(eofscaling=0, neofs=n_modes)
     eigenvalues = solver.eigenvalues(neigs=n_modes).values
@@ -164,21 +174,20 @@ def find_patterns(raw, analysed, n_modes, display="correlation",
     rotated_index = rotated_index[:, order]
     fraction = strength / total_variance
 
-    raw_std = raw.std("time").values
-    raw_std[raw_std == 0] = np.nan
-    ana_std = analysed.std("time").values
+    ana_std = map_analysed.std("time").values
     ana_std[ana_std == 0] = np.nan
-    maps = np.empty((n_modes, n_lat, n_lon))
+    map_lat, map_lon = map_raw.sizes["lat"], map_raw.sizes["lon"]
+    maps = np.empty((n_modes, map_lat, map_lon))
     for j in range(n_modes):
         idx = xr.DataArray(rotated_index[:, j],
                            coords={"time": raw.time}, dims="time")
         if display == "correlation":
-            maps[j] = (analysed * idx).mean("time").values / ana_std
+            maps[j] = (map_analysed * idx).mean("time").values / ana_std
         else:  # "covariance" or "regression": hPa per +1 sigma of the index
-            maps[j] = (raw * idx).mean("time").values
+            maps[j] = (map_raw * idx).mean("time").values
 
-    coords = {"mode": np.arange(n_modes), "lat": base_patterns.lat,
-              "lon": base_patterns.lon}
+    coords = {"mode": np.arange(n_modes), "lat": map_raw.lat,
+              "lon": map_raw.lon}
     return {
         "maps":     xr.DataArray(maps, dims=("mode", "lat", "lon"),
                                  coords=coords),
