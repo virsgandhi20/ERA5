@@ -33,13 +33,15 @@ _DATE_IN_NAME = re.compile(r"\.monthly\.(\d{4})(\d{2})\.nc4$")
 # ---------------------------------------------------------------------------
 # reading the data
 # ---------------------------------------------------------------------------
-def find_monthly_files(root, year_start, year_end, months):
+def find_monthly_files(root, year_start, year_end, months,
+                       collection="era5_sl_atm"):
     """Return the monthly files for the chosen years and months. The archive
-    keeps one file per month under a year directory
-    (<root>/<year>/era5_sl_atm.monthly.YYYYMM.nc4)."""
+    holds several file families side by side (pressure-level, single-level),
+    so the collection prefix is part of the match; one file per month sits
+    under a year directory (<root>/<year>/era5_sl_atm.monthly.YYYYMM.nc4)."""
     by_month = {}
-    for pattern in (os.path.join(root, "*", "*.monthly.*.nc4"),
-                    os.path.join(root, "*.monthly.*.nc4")):
+    for pattern in (os.path.join(root, "*", f"{collection}.monthly.*.nc4"),
+                    os.path.join(root, f"{collection}.monthly.*.nc4")):
         for path in glob.glob(pattern):
             match = _DATE_IN_NAME.search(os.path.basename(path))
             if not match:

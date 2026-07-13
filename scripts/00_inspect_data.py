@@ -16,8 +16,10 @@ DATA_ROOT = "/gpfsm/dnb07/projects/p10/gmao_ops/verification/ERA5_Monthly"
 
 
 def main():
-    paths = (sorted(glob.glob(os.path.join(DATA_ROOT, "*", "*.monthly.*.nc4")))
-             or sorted(glob.glob(os.path.join(DATA_ROOT, "*.monthly.*.nc4"))))
+    paths = (sorted(glob.glob(os.path.join(
+                 DATA_ROOT, "*", "era5_sl_atm.monthly.*.nc4")))
+             or sorted(glob.glob(os.path.join(
+                 DATA_ROOT, "era5_sl_atm.monthly.*.nc4"))))
     if not paths:
         raise SystemExit(f"no monthly files found under {DATA_ROOT}")
     print(f"{len(paths)} monthly files; first and last:")
