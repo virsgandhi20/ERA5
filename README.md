@@ -68,4 +68,8 @@ python scripts/01_nao_modes.py        # the analysis
 ## Status
 
 - [x] Repository scaffold
-- [ ] First run on Discover; compare EOF1 with the blog figure
+- [x] First run on Discover: EOF1 reproduces the blog figure (the Icelandic
+      and Azores centres of action in place, nodal line near 55N) and
+      explains 38% of the variance, in the expected range for winter Atlantic
+      MSLP. The known NAO winters (strongly negative 2009/10 and 2010/11,
+      the positive run around 1989-1995) appear correctly in the index.
