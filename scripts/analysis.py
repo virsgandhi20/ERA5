@@ -94,7 +94,7 @@ def read_anomalies(files, variable, lat_min, lat_max, lon_min, lon_max,
 
 def _area_weights(anomalies):
     """Weight each grid cell by sqrt(cos(latitude)) so cells near the pole
-    don't count for more than their share of area."""
+    do not count for more than their share of area."""
     coslat = np.cos(np.deg2rad(anomalies.lat.values)).clip(0.0, 1.0)
     weights = np.sqrt(coslat)[np.newaxis, :, np.newaxis]
     return anomalies * weights
@@ -219,7 +219,7 @@ def _symmetric_limit(field):
 
 def color_limit(maps, display):
     """Colour limit for a set of maps: 1 for correlation, symmetric hPa for
-    covariance (shared across the modes so they're comparable)."""
+    covariance (shared across the modes so the maps are comparable)."""
     return 1.0 if display == "correlation" else _symmetric_limit(maps.values)
 
 
@@ -237,8 +237,8 @@ def plot_mode(pattern, series, heading, lat_min, lat_max, lon_min, lon_max,
               limit, out_png, view_lat=50, view_lon=-25):
     """One mode per figure: the map on a globe (orthographic projection, the
     layout of the reference figure) with a vertical colour bar, and the index
-    underneath as red (positive) / blue (negative) bars. The shading covers
-    the analysis box only, since the modes are found from that region alone.
+    underneath as red (positive) / blue (negative) bars. The map covers whatever
+    region it was computed over (the global field in the default setup).
     The colour scale keeps white between -0.1 and 0.1 of the range so weak
     values read as no signal."""
     lon = pattern["lon"].values

@@ -38,7 +38,13 @@ Implemented by `01_nao_modes.py` with the helpers in `analysis.py`:
    produced alongside for consistency with the other repositories.
 5. **Display.** Each mode is drawn as the correlation between the field and
    the mode's index (the display the comparison uses) and as covariance in
-   hPa per one standard deviation of the index. The colour scale keeps a
+   hPa per one standard deviation of the index. The map is computed from the
+   global field, not just the analysis box: every grid point on Earth is
+   correlated (or regressed) against the index, so inside the box the map
+   reproduces the pattern and outside it shows how far the mode genuinely
+   extends, fading smoothly rather than stopping at the box edge. The maps
+   are drawn on a globe (orthographic projection) with a vertical colour
+   bar, the layout of the reference figure, and the colour scale keeps a
    white band across the central tenth of the range, so values between -0.1
    and 0.1 on a correlation map read as no signal.
 
