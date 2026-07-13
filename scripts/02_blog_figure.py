@@ -1,9 +1,9 @@
 """
-The leading EOF drawn in the layout of the reference figure on Simon Lee's
-blog: the North Atlantic on a globe (orthographic projection) with a vertical
-colour bar on the right, map only. The analysis is identical to
-01_nao_modes.py; only the presentation differs, so the figure can sit next to
-the blog's for a direct visual comparison.
+The leading EOF drawn as a standalone map in the layout of the reference
+figure on Simon Lee's blog: the globe (orthographic projection) with a
+vertical colour bar on the right and no index panel. The analysis is
+identical to 01_nao_modes.py, so the figure can sit next to the blog's for a
+direct visual comparison.
 
 Output:
 
