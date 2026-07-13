@@ -225,28 +225,29 @@ def _white_centre(levels):
 
 
 def plot_mode(pattern, series, heading, lat_min, lat_max, lon_min, lon_max,
-              limit, out_png):
-    """One mode per figure: the map on top, the index underneath as red
-    (positive) / blue (negative) bars. The colour scale keeps white between
-    -0.1 and 0.1 of the range so weak values read as no signal."""
+              limit, out_png, view_lat=50, view_lon=-25):
+    """One mode per figure: the map on a globe (orthographic projection, the
+    layout of the reference figure) with a vertical colour bar, and the index
+    underneath as red (positive) / blue (negative) bars. The shading covers
+    the analysis box only, since the modes are found from that region alone.
+    The colour scale keeps white between -0.1 and 0.1 of the range so weak
+    values read as no signal."""
     lon = pattern["lon"].values
     lat = pattern["lat"].values
     contour_levels = np.linspace(-limit, limit, 21)
 
-    fig = plt.figure(figsize=(11, 8))
-    grid = fig.add_gridspec(2, 1, height_ratios=[2.2, 1.0], hspace=0.32)
+    fig = plt.figure(figsize=(9, 11))
+    grid = fig.add_gridspec(2, 1, height_ratios=[2.6, 1.0], hspace=0.25)
 
-    ax = fig.add_subplot(grid[0], projection=ccrs.PlateCarree())
-    ax.set_extent([lon_min, lon_max, lat_min, lat_max], ccrs.PlateCarree())
+    ax = fig.add_subplot(grid[0], projection=ccrs.Orthographic(
+        central_longitude=view_lon, central_latitude=view_lat))
+    ax.set_global()
     shaded = ax.contourf(lon, lat, pattern.values, levels=contour_levels,
                          cmap=_white_centre(contour_levels),
                          transform=ccrs.PlateCarree(), extend="both")
-    ax.coastlines(linewidth=0.5)
-    lines = ax.gridlines(draw_labels=True, linewidth=0.3, alpha=0.4)
-    lines.top_labels = False
-    lines.right_labels = False
-    fig.colorbar(shaded, ax=ax, orientation="horizontal", shrink=0.7,
-                 pad=0.08, aspect=40)
+    ax.coastlines(linewidth=0.6)
+    ax.gridlines(linewidth=0.3, alpha=0.4)
+    fig.colorbar(shaded, ax=ax, orientation="vertical", shrink=0.7, pad=0.05)
     ax.set_title(heading)
 
     below = fig.add_subplot(grid[1])

@@ -64,6 +64,10 @@ python scripts/01_nao_modes.py        # the analysis
   EOF1 correlation map.
 - The colour scale keeps a white band around zero (the central tenth of the
   range) so weak values read as no signal.
+- The maps are drawn on a globe (orthographic projection) with a vertical
+  colour bar, the layout of the reference figure. The shading covers the
+  analysis box only; the modes are found from that region alone, so there is
+  nothing to shade outside it.
 
 ## Status
 
