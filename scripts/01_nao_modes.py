@@ -36,10 +36,16 @@ YEAR_END    = 2019
 MONTHS      = [11, 12, 1, 2, 3]      # extended winter
 SEASON      = "NDJFM"
 
-# the North Atlantic box from the blog figure
+# the North Atlantic box from the blog figure (where the modes are found)
 LAT_MIN, LAT_MAX = 20, 80
 LON_MIN, LON_MAX = -90, 40
 DOMAIN      = "20N_80N_Atlantic"
+
+# the wider region the maps are drawn from: each point here is correlated or
+# regressed against the index, so the pattern fades naturally instead of
+# cutting off at the box edge
+MAP_LAT_MIN, MAP_LAT_MAX = -90, 90
+MAP_LON_MIN, MAP_LON_MAX = -180, 180
 
 N_MODES     = 10
 
@@ -75,6 +81,9 @@ def main():
     raw, analysed = analysis.read_anomalies(
         files, VARIABLE, LAT_MIN, LAT_MAX, LON_MIN, LON_MAX,
         standardize=STANDARDIZE, stride=STRIDE)
+    map_raw, map_analysed = analysis.read_anomalies(
+        files, VARIABLE, MAP_LAT_MIN, MAP_LAT_MAX, MAP_LON_MIN, MAP_LON_MAX,
+        standardize=STANDARDIZE, stride=STRIDE)
     years = f"{YEAR_START}-{YEAR_END}"
 
     for kind in MODE_KINDS:
@@ -82,7 +91,9 @@ def main():
         for display in DISPLAYS:
             print(f"\n=== {kind} {display} ===")
             result = analysis.find_patterns(raw, analysed, N_MODES, display,
-                                            rotate_modes=(kind == "reof"))
+                                            rotate_modes=(kind == "reof"),
+                                            map_raw=map_raw,
+                                            map_analysed=map_analysed)
             out = case_dir(kind, display)
             limit = analysis.color_limit(result["maps"], display)
             for i in range(N_MODES):

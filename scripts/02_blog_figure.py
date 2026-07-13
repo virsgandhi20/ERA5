@@ -48,8 +48,12 @@ def main():
     print(f"{SEASON} {YEAR_START}-{YEAR_END}: {len(files)} files")
     raw, analysed = analysis.read_anomalies(
         files, VARIABLE, LAT_MIN, LAT_MAX, LON_MIN, LON_MAX, stride=STRIDE)
+    map_raw, map_analysed = analysis.read_anomalies(
+        files, VARIABLE, -90, 90, -180, 180, stride=STRIDE)
     result = analysis.find_patterns(raw, analysed, 1, "correlation",
-                                    rotate_modes=False)
+                                    rotate_modes=False,
+                                    map_raw=map_raw,
+                                    map_analysed=map_analysed)
     pattern = result["maps"].isel(mode=0)
     fraction = float(result["fraction"].isel(mode=0)) * 100.0
 
