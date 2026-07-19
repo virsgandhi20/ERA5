@@ -77,7 +77,7 @@ def main():
         script_dir, "..", "outputs", SEASON, DOMAIN, "eof", "correlation",
         "EOF1_globe.png"))
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
-    fig.savefig(out_png, dpi=300, bbox_inches="tight")
+    fig.savefig(out_png, dpi=600, bbox_inches="tight")
     plt.close(fig)
     print("  saved:", out_png)
 
