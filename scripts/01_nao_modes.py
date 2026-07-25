@@ -97,8 +97,9 @@ def main():
             out = case_dir(kind, display)
             limit = analysis.color_limit(result["maps"], display)
             for i in range(N_MODES):
-                heading = (f"{prefix}{i+1} ERA5 MSLP {SEASON} {years} "
-                           f"({display})")
+                heading = (f"ERA5 {prefix}{i+1} MSLP {SEASON} {years} "
+                           f"({LAT_MIN}N-{LAT_MAX}N, {abs(LON_MIN)}W-{LON_MAX}E, "
+                           f"{display})")
                 analysis.plot_mode(
                     result["maps"].isel(mode=i), result["series"].isel(mode=i),
                     heading, LAT_MIN, LAT_MAX, LON_MIN, LON_MAX, limit,

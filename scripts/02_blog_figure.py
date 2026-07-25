@@ -70,8 +70,9 @@ def main():
     ax.gridlines(linewidth=0.3, alpha=0.4)
     fig.colorbar(shaded, ax=ax, orientation="vertical", shrink=0.7,
                  pad=0.05, label="correlation")
-    ax.set_title(f"EOF1 ERA5 MSLP {SEASON} {YEAR_START}-{YEAR_END} "
-                 f"({fraction:.0f}% of variance)")
+    ax.set_title(f"ERA5 EOF1 MSLP {SEASON} {YEAR_START}-{YEAR_END} "
+                 f"({LAT_MIN}N-{LAT_MAX}N, {abs(LON_MIN)}W-{LON_MAX}E; "
+                 f"{fraction:.0f}% of variance)")
 
     out_png = os.path.normpath(os.path.join(
         script_dir, "..", "outputs", SEASON, DOMAIN, "eof", "correlation",
